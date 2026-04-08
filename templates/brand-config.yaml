@@ -1,0 +1,88 @@
+# =============================================================
+# BRAND CONFIG — Training Content Kit
+# Gerado por: Nova (@brand-intake)
+# Instrução: Preencha os campos ou use /training-brand para coleta guiada
+# =============================================================
+
+brand:
+
+  # ---- Identidade da Empresa --------------------------------
+  company:
+    name: "[Nome da Empresa]"
+    sector: "[Setor de Atuação]"
+    audience: "[Público-alvo dos Treinamentos]"
+    # Opções de voice: formal | professional | direct | motivational | technical
+    voice: "professional"
+
+  # ---- Cores ------------------------------------------------
+  # Use códigos hex (ex: "#1A2B3C") ou nomes CSS (ex: "white")
+  colors:
+    primary: "#2B6CB0"       # Cor principal: botões, títulos, destaque
+    secondary: "#F6AD55"     # Cor de acento: ícones, bordas, destaques
+    background: "#FFFFFF"    # Fundo geral das páginas
+    text: "#1A202C"          # Cor do texto corrido
+    slideBg: "#FFFFFF"       # Fundo dos slides (pode ser diferente do fundo geral)
+    alert: "#E53E3E"         # Cor para alertas e pontos de atenção
+    success: "#38A169"       # Cor para confirmações e checkmarks
+
+  # ---- Tipografia -------------------------------------------
+  # Use nomes de Google Fonts (serão importados automaticamente no HTML)
+  # ou fontes do sistema (Arial, Helvetica, Georgia, etc.)
+  typography:
+    primary: "Inter"          # Fonte principal (títulos e corpo)
+    body: "Inter"             # Fonte do texto corrido (pode ser igual à primary)
+    display: "Inter"          # Fonte para títulos grandes (slides, capas)
+    # Tamanhos base (em px)
+    sizeBody: 16
+    sizeTitleH1: 32
+    sizeTitleH2: 24
+
+  # ---- Logo -------------------------------------------------
+  logo:
+    hasLogo: false
+    url: null                 # URL pública da imagem (https://...)
+    filePath: null            # Caminho local (ex: assets/logo.png)
+    width: "120px"            # Largura no cabeçalho
+    position: "top-left"      # top-left | top-center | top-right
+
+  # ---- Configurações de Documento ---------------------------
+  document:
+    footer: "© 2026 [Nome da Empresa] — Todos os direitos reservados"
+    language: "pt-BR"
+    # Formatos padrão a gerar (html | docx | pptx)
+    outputFormats:
+      - html
+      - docx
+      - pptx
+    # Prefixo nos nomes dos arquivos gerados
+    filePrefix: "[CLIENTE]"
+
+  # ---- Metadados do Config ----------------------------------
+  meta:
+    generatedBy: "Nova (brand-intake)"
+    generatedAt: null         # Preenchido automaticamente ao salvar
+    version: "1.0"
+    lastModified: null
+
+# =============================================================
+# EXEMPLOS DE MARCA
+# =============================================================
+#
+# Empresa tech (dark mode):
+#   colors.background: "#0F172A"
+#   colors.primary: "#6366F1"
+#   colors.text: "#F1F5F9"
+#   typography.primary: "Inter"
+#
+# Empresa varejo (colorida):
+#   colors.background: "#FFFFFF"
+#   colors.primary: "#E53E3E"
+#   colors.secondary: "#F6AD55"
+#   typography.primary: "Poppins"
+#
+# Empresa industrial (formal):
+#   colors.background: "#FFFFFF"
+#   colors.primary: "#2D3748"
+#   colors.secondary: "#4299E1"
+#   typography.primary: "Roboto"
+# =============================================================

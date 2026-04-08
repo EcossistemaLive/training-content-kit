@@ -1,0 +1,25 @@
+# Outputs gerados (não versionar outputs de clientes)
+outputs/
+
+# Configs de clientes (brand-configs com dados reais)
+**/brand-config.yaml
+!templates/brand-config.yaml
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Scripts com token embutido (não versionar)
+# (os push-to-github.* são incluídos pois não contêm o token hardcoded)

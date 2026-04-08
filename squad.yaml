@@ -1,0 +1,106 @@
+name: training-content-kit
+version: 1.0.0
+description: >
+  Squad para criação de materiais de treinamento, onboarding e POPs
+  (Procedimentos Operacionais Padrão). Suporta múltiplos formatos de saída
+  (HTML, DOCX, PPTX) com identidade visual definida pelo cliente via
+  brand-config. Agnóstico de marca — cada cliente configura suas próprias
+  cores, tipografia, tom de voz e logotipo.
+author: Cleber Donato
+created: 2026-04-08
+type: squad
+
+aios:
+  minVersion: "2.1.0"
+  type: squad
+
+slashPrefix: training
+
+## Agents
+
+agents:
+  - brand-intake.md        # Nova — coleta identidade visual do cliente
+  - content-planner.md     # Pix  — estrutura o conteúdo (POP, onboarding, etc.)
+  - pop-creator.md         # Opi  — gera POPs como páginas HTML
+  - presentation-creator.md # Prez — gera apresentações HTML brand-aware
+  - doc-creator.md         # Docu — gera documentos Word (.docx)
+  - slide-creator.md       # Kira — gera apresentações PowerPoint (.pptx)
+
+## Tasks
+
+tasks:
+  - brand-intake.md           # Onboarding da marca do cliente
+  - create-pop.md             # Criação de POP (HTML)
+  - create-presentation.md    # Criação de apresentação (HTML)
+  - create-doc.md             # Criação de documento Word (.docx)
+  - create-slides.md          # Criação de slides PowerPoint (.pptx)
+  - full-pipeline.md          # Pipeline completo: brief → todos os formatos
+
+## Workflows
+
+workflows:
+  - full-content-pipeline      # brief → brand-intake → planner → todos os outputs
+
+## Commands Reference
+
+commands:
+  - trigger: /training-brand
+    description: Inicia onboarding de marca do cliente
+    agent: brand-intake
+    task: brand-intake.md
+
+  - trigger: /training-pop
+    description: Cria POP (Procedimento Operacional Padrão) em HTML
+    agent: pop-creator
+    task: create-pop.md
+
+  - trigger: /training-presentation
+    description: Cria apresentação de treinamento em HTML
+    agent: presentation-creator
+    task: create-presentation.md
+
+  - trigger: /training-doc
+    description: Cria manual/documento de treinamento em Word (.docx)
+    agent: doc-creator
+    task: create-doc.md
+
+  - trigger: /training-slides
+    description: Cria deck de treinamento em PowerPoint (.pptx)
+    agent: slide-creator
+    task: create-slides.md
+
+  - trigger: /training-pipeline
+    description: Pipeline completo — gera todos os formatos a partir do brief
+    task: full-pipeline.md
+
+## Config
+
+config:
+  brandConfigPath: "brand-config.yaml"        # Caminho padrão do config de marca
+  outputDir: "outputs/"                        # Pasta onde os outputs são salvos
+  defaultLang: "pt-BR"
+  defaultMode: interactive                     # interactive | yolo
+
+## Dependencies
+
+dependencies:
+  node:
+    - "@google/generative-ai"                 # Opcional, para enriquecimento de conteúdo
+  python: []
+  squads: []
+
+## Tags
+
+tags:
+  - training
+  - onboarding
+  - pop
+  - standard-operating-procedure
+  - presentation
+  - html
+  - docx
+  - pptx
+  - brand-agnostic
+  - content-creation
+  - hr
+  - operations
